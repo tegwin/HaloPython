@@ -1,0 +1,208 @@
+# requirements.txt
+requests>=2.31.0
+keyring>=24.0.0
+
+# setup.py
+from setuptools import setup, find_packages
+
+setup(
+    name="halopsa-ticket-creator",
+    version="1.0.0",
+    description="Desktop app for creating HaloPSA tickets",
+    author="Sondela Consulting",
+    packages=find_packages(),
+    install_requires=[
+        "requests>=2.31.0",
+        "keyring>=24.0.0",
+    ],
+    entry_points={
+        "console_scripts": [
+            "halopsa-tickets=halopsa_app:main",
+        ],
+    },
+    classifiers=[
+        "Development Status :: 4 - Beta",
+        "Intended Audience :: End Users/Desktop",
+        "License :: OSI Approved :: MIT License",
+        "Programming Language :: Python :: 3",
+        "Programming Language :: Python :: 3.8",
+        "Programming Language :: Python :: 3.9",
+        "Programming Language :: Python :: 3.10",
+        "Programming Language :: Python :: 3.11",
+        "Programming Language :: Python :: 3.12",
+    ],
+    python_requires=">=3.8",
+)
+
+# install.sh (Linux/Mac)
+#!/bin/bash
+echo "Installing HaloPSA Ticket Creator..."
+
+# Create virtual environment
+python3 -m venv halopsa_env
+source halopsa_env/bin/activate
+
+# Install dependencies
+pip install -r requirements.txt
+
+echo "Installation complete!"
+echo "To run the app:"
+echo "1. Activate the virtual environment: source halopsa_env/bin/activate"
+echo "2. Run the app: python halopsa_app.py"
+
+# install.bat (Windows)
+@echo off
+echo Installing HaloPSA Ticket Creator...
+
+REM Create virtual environment
+python -m venv halopsa_env
+call halopsa_env\Scripts\activate
+
+REM Install dependencies
+pip install -r requirements.txt
+
+echo Installation complete!
+echo To run the app:
+echo 1. Activate the virtual environment: halopsa_env\Scripts\activate
+echo 2. Run the app: python halopsa_app.py
+pause
+
+# README.md
+# HaloPSA Ticket Creator
+
+A modern Python desktop application for creating tickets in HaloPSA systems. Built with Tkinter for a native look and feel across all platforms.
+
+## Features
+
+- 🔐 **Secure Authentication**: OAuth2 client credentials flow with encrypted credential storage
+- 🎫 **Ticket Creation**: Full-featured ticket creation with user selection, priorities, types, and categories
+- 👥 **User Management**: Browse and select users with detailed information display
+- 💾 **Credential Storage**: Securely save and auto-load your API credentials
+- 🎨 **Modern UI**: Clean, professional interface built with themed Tkinter
+- 🔄 **Threaded Operations**: Non-blocking API calls for smooth user experience
+- ❌ **Error Handling**: Comprehensive error handling with user-friendly messages
+
+## Requirements
+
+- Python 3.8 or higher
+- HaloPSA instance with API access
+- Client ID and Client Secret for your HaloPSA API
+
+## Installation
+
+### Quick Install (Recommended)
+
+#### Windows
+1. Download `install.bat` and `requirements.txt`
+2. Double-click `install.bat`
+3. Follow the prompts
+
+#### Linux/Mac
+1. Download `install.sh` and `requirements.txt`
+2. Make executable: `chmod +x install.sh`
+3. Run: `./install.sh`
+
+### Manual Install
+
+1. Clone or download the application files
+2. Create a virtual environment:
+   ```bash
+   python -m venv halopsa_env
+   source halopsa_env/bin/activate  # Linux/Mac
+   # OR
+   halopsa_env\Scripts\activate  # Windows
+   ```
+3. Install dependencies:
+   ```bash
+   pip install -r requirements.txt
+   ```
+
+## Usage
+
+1. **Start the Application**:
+   ```bash
+   python halopsa_app.py
+   ```
+
+2. **Authentication**:
+   - Enter your HaloPSA server URL (e.g., `https://yourdomain.halopsa.com`)
+   - Provide your Client ID and Client Secret
+   - Optionally customize the scope and token URL
+   - Check "Remember credentials" to save them securely
+   - Click "🔑 Connect to HaloPSA"
+
+3. **Create Tickets**:
+   - Select a user from the dropdown (shows Client - Site hierarchy)
+   - Choose priority and ticket type
+   - Enter a summary and detailed description
+   - Optionally select a category
+   - Click "🎫 Create Ticket"
+
+## API Permissions
+
+Your HaloPSA API client needs these scopes:
+- `edit:tickets` - Create and modify tickets
+- `read:tickets` - Read ticket information
+- `read:users` - Access user lists
+- `all:tickettypes` - Access ticket type lists
+- `all:priorities` - Access priority lists
+- `all:categories` - Access category lists
+
+## Configuration
+
+The app automatically discovers the correct API endpoints for your HaloPSA version by trying multiple endpoint variations:
+- `/api/TicketType`, `/api/tickettype`, `/api/TicketTypes`, `/api/tickettypes`
+- `/api/Priority`, `/api/priority`, `/api/Priorities`, `/api/priorities`
+- `/api/Category`, `/api/category`, `/api/Categories`, `/api/categories`
+
+## Security
+
+- Credentials are encrypted using your system's keyring (Windows Credential Manager, macOS Keychain, or Linux keyring)
+- API tokens are stored in memory only and automatically expire
+- No sensitive data is stored in plain text files
+
+## Troubleshooting
+
+### Common Issues
+
+1. **"keyring module not available"**:
+   ```bash
+   pip install keyring
+   ```
+
+2. **Connection timeouts**:
+   - Check your server URL format
+   - Verify network connectivity
+   - Confirm your HaloPSA instance is accessible
+
+3. **Authentication failures**:
+   - Verify your Client ID and Client Secret
+   - Check that your API client has the required scopes
+   - Ensure your HaloPSA instance supports the OAuth2 client credentials flow
+
+4. **No users/data loading**:
+   - Verify your API client has read permissions
+   - Check the console output for specific API errors
+   - Ensure your HaloPSA version supports the required endpoints
+
+### Debug Mode
+
+To enable verbose logging, run with:
+```bash
+python halopsa_app.py --debug
+```
+
+## Support
+
+For issues related to:
+- **HaloPSA API**: Contact your HaloPSA administrator
+- **Application bugs**: Check the console output for error details
+- **Feature requests**: Consider contributing to the project
+
+## License
+
+© Sondela Consulting 2025. All rights reserved.
+
+---
+
+*This application is not affiliated with or endorsed by HaloPSA. HaloPSA is a trademark of The HaloITSM Group Limited.*
